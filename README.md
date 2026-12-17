@@ -140,6 +140,3 @@ For cleanup, back up any data you need. Review a destroy plan before deleting re
 - URL validation limits schemes but cannot prevent malicious destinations. Restrict creation, add abuse reporting and rate limits, and monitor redirect errors, latency and throttling. Codes are public identifiers, never secrets.
 - Pin dependency versions and container digests after validation. Use encrypted remote state with locking before sharing deployments.
 
-## AI assistance
-
-Codex drafted the API, tests, Compose and Docker configuration, Terraform, CI workflow and documentation. The workflow contains no AWS deployment step.
