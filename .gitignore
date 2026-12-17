@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.terraform/
+*.tfstate*
+*.tfvars
+*.tfplan
+.DS_Store
+devops-url-shortener.pdf

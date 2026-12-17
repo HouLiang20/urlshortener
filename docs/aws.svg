@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="506" viewBox="0 0 1080 506" role="img"><title>AWS deployment  /  Terraform design</title>
+<rect x="1" y="1" width="1078" height="504" rx="12" fill="#f6f9fc" stroke="#c5d5df"/>
+<text x="28" y="39" font-family="Arial, sans-serif" font-weight="700" font-size="23" fill="#132e46">AWS deployment  /  Terraform design</text>
+<rect x="233" y="65" width="519" height="414" rx="12" fill="#e9f5f3" stroke="#9dcac5"/>
+<text x="253" y="96" font-family="Arial, sans-serif" font-weight="700" font-size="16" fill="#03766f">EXISTING VPC   /   PUBLIC SUBNETS IN TWO AZs</text>
+<rect x="21" y="212" width="188" height="108" rx="12" fill="white" stroke="#c5d5df"/>
+<text x="37" y="238" font-family="Arial, sans-serif" font-weight="700" font-size="14" fill="#03766f">CLIENT</text>
+<text x="37" y="269" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#132e46">Browser / CLI</text>
+<text x="37" y="297" font-family="Arial, sans-serif" font-weight="400" font-size="16" fill="#435c70">Allowed IPv4 CIDR</text>
+<rect x="251" y="212" width="197" height="108" rx="12" fill="white" stroke="#c5d5df"/>
+<text x="267" y="238" font-family="Arial, sans-serif" font-weight="700" font-size="14" fill="#03766f">ALB  ·  HTTP 80</text>
+<text x="267" y="269" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#132e46">Load balancer</text>
+<text x="267" y="297" font-family="Arial, sans-serif" font-weight="400" font-size="16" fill="#435c70">Health   /health</text>
+<rect x="514" y="212" width="219" height="108" rx="12" fill="white" stroke="#c5d5df"/>
+<text x="530" y="238" font-family="Arial, sans-serif" font-weight="700" font-size="14" fill="#03766f">ECS  ·  TCP 8000</text>
+<text x="530" y="269" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#132e46">FastAPI on Fargate</text>
+<text x="530" y="297" font-family="Arial, sans-serif" font-weight="400" font-size="16" fill="#435c70">1 task  ·  512 MiB</text>
+<path d="M209 266H243" stroke="#03766f" stroke-width="2.5" stroke-dasharray="0"/><path d="M251 266l-10 -6v12Z" fill="#03766f"/>
+<path d="M448 266H506" stroke="#03766f" stroke-width="2.5" stroke-dasharray="0"/><path d="M514 266l-10 -6v12Z" fill="#03766f"/>
+<text x="253" y="142" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#132e46">ALB security group</text>
+<text x="253" y="168" font-family="Arial, sans-serif" font-weight="400" font-size="16" fill="#435c70">Accepts HTTP from the configured client range.</text>
+<text x="253" y="376" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#132e46">Task security group</text>
+<text x="253" y="402" font-family="Arial, sans-serif" font-weight="400" font-size="16" fill="#435c70">Accepts port 8000 only from the ALB security group.</text>
+<text x="253" y="428" font-family="Arial, sans-serif" font-weight="400" font-size="16" fill="#435c70">Public IP for outbound HTTPS on port 443.</text>
+<rect x="842" y="67" width="216" height="108" rx="12" fill="white" stroke="#c5d5df"/>
+<text x="858" y="93" font-family="Arial, sans-serif" font-weight="700" font-size="14" fill="#28599b">EXECUTION ROLE</text>
+<text x="858" y="124" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#132e46">Amazon ECR</text>
+<text x="858" y="152" font-family="Arial, sans-serif" font-weight="400" font-size="16" fill="#435c70">Pull tagged image</text>
+<rect x="842" y="212" width="216" height="108" rx="12" fill="white" stroke="#c5d5df"/>
+<text x="858" y="238" font-family="Arial, sans-serif" font-weight="700" font-size="14" fill="#03766f">TASK ROLE</text>
+<text x="858" y="269" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#132e46">DynamoDB</text>
+<text x="858" y="297" font-family="Arial, sans-serif" font-weight="400" font-size="16" fill="#435c70">GetItem  /  PutItem</text>
+<rect x="842" y="357" width="216" height="108" rx="12" fill="white" stroke="#c5d5df"/>
+<text x="858" y="383" font-family="Arial, sans-serif" font-weight="700" font-size="14" fill="#28599b">EXECUTION ROLE</text>
+<text x="858" y="414" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#132e46">CloudWatch Logs</text>
+<text x="858" y="442" font-family="Arial, sans-serif" font-weight="400" font-size="16" fill="#435c70">14-day retention</text>
+<path d="M733 266H834" stroke="#03766f" stroke-width="2.5" stroke-dasharray="0"/><path d="M842 266l-10 -6v12Z" fill="#03766f"/>
+<path d="M733 233H796V121" fill="none" stroke="#28599b" stroke-dasharray="6" stroke-width="2.5"/>
+<path d="M796 121H834" stroke="#28599b" stroke-width="2.5" stroke-dasharray="6"/><path d="M842 121l-10 -6v12Z" fill="#28599b"/>
+<path d="M733 299H796V411" fill="none" stroke="#28599b" stroke-dasharray="6" stroke-width="2.5"/>
+<path d="M796 411H834" stroke="#28599b" stroke-width="2.5" stroke-dasharray="6"/><path d="M842 411l-10 -6v12Z" fill="#28599b"/>
+<path d="M25 381H63" stroke="#03766f" stroke-width="2.5" stroke-dasharray="0"/><path d="M71 381l-10 -6v12Z" fill="#03766f"/>
+<text x="25" y="406" font-family="Arial, sans-serif" font-weight="400" font-size="16" fill="#132e46">Request path</text>
+<path d="M25 438H63" stroke="#28599b" stroke-width="2.5" stroke-dasharray="6"/><path d="M71 438l-10 -6v12Z" fill="#28599b"/>
+<text x="25" y="463" font-family="Arial, sans-serif" font-weight="400" font-size="16" fill="#132e46">Runtime operations</text></svg>

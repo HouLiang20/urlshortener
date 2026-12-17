@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  application:
+    name: Python and Docker Compose
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Lint application and tests
+        uses: astral-sh/ruff-action@v3
+        with:
+          version: "0.11.12"
+          args: check app tests
+
+      - name: Validate Compose configuration including test profile
+        run: docker compose --profile test config --quiet
+
+      - name: Run unit tests
+        run: make test
+
+      - name: Start API and DynamoDB Local
+        id: startup
+        run: make up
+
+      - name: Test link creation and redirect
+        run: make smoke-test
+
+      - name: Inspect containers on failure
+        if: failure() && steps.startup.outcome != 'skipped'
+        run: |
+          docker compose ps --all
+          docker compose logs --no-color --tail 100
+
+      - name: Stop Compose services
+        if: always()
+        run: make down
+
+  terraform:
+    name: Terraform checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: terraform
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.17.3"
+          terraform_wrapper: false
+
+      - name: Check formatting in all modules
+        run: terraform fmt -check -diff -recursive
+
+      - name: Install locked providers without a backend
+        run: terraform init -backend=false -input=false -lockfile=readonly
+
+      - name: Validate configuration
+        run: terraform validate

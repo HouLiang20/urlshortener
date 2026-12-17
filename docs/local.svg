@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="332" viewBox="0 0 1080 332" role="img"><title>Local development  /  Docker Compose</title>
+<rect x="1" y="1" width="1078" height="330" rx="12" fill="#f6f9fc" stroke="#c5d5df"/>
+<text x="28" y="39" font-family="Arial, sans-serif" font-weight="700" font-size="23" fill="#132e46">Local development  /  Docker Compose</text>
+<rect x="252" y="63" width="806" height="244" rx="12" fill="#e9f5f3" stroke="#9dcac5"/>
+<text x="275" y="94" font-family="Arial, sans-serif" font-weight="700" font-size="15" fill="#03766f">COMPOSE NETWORK</text>
+<rect x="22" y="120" width="208" height="108" rx="12" fill="white" stroke="#c5d5df"/>
+<text x="38" y="146" font-family="Arial, sans-serif" font-weight="700" font-size="14" fill="#03766f">HOST</text>
+<text x="38" y="177" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#132e46">Browser / curl</text>
+<text x="38" y="205" font-family="Arial, sans-serif" font-weight="400" font-size="16" fill="#435c70">127.0.0.1:8000</text>
+<rect x="276" y="120" width="224" height="108" rx="12" fill="white" stroke="#c5d5df"/>
+<text x="292" y="146" font-family="Arial, sans-serif" font-weight="700" font-size="14" fill="#03766f">API  ·  PORT 8000</text>
+<text x="292" y="177" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#132e46">FastAPI</text>
+<text x="292" y="205" font-family="Arial, sans-serif" font-weight="400" font-size="16" fill="#435c70">Create and redirect</text>
+<rect x="788" y="120" width="245" height="108" rx="12" fill="white" stroke="#c5d5df"/>
+<text x="804" y="146" font-family="Arial, sans-serif" font-weight="700" font-size="14" fill="#03766f">DATABASE</text>
+<text x="804" y="177" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#132e46">DynamoDB Local</text>
+<text x="804" y="205" font-family="Arial, sans-serif" font-weight="400" font-size="16" fill="#435c70">In-memory table</text>
+<path d="M230 174H268" stroke="#03766f" stroke-width="2.5" stroke-dasharray="0"/><path d="M276 174l-10 -6v12Z" fill="#03766f"/>
+<path d="M500 174H780" stroke="#03766f" stroke-width="2.5" stroke-dasharray="0"/><path d="M788 174l-10 -6v12Z" fill="#03766f"/>
+<text x="534" y="156" font-family="Arial, sans-serif" font-weight="700" font-size="17" fill="#03766f">http://dynamodb:8000</text>
+<rect x="276" y="247" width="757" height="42" rx="12" fill="#ffffff" stroke="#b7d1d3"/>
+<text x="292" y="274" font-family="Arial, sans-serif" font-weight="700" font-size="16" fill="#28599b">Startup order</text>
+<text x="427" y="274" font-family="Arial, sans-serif" font-weight="400" font-size="16" fill="#132e46">1   Start database       2   Run init to create table       3   Start API</text></svg>
