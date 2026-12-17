@@ -1,8 +1,10 @@
 # URL Shortener
 
+[![CI](https://github.com/HouLiang20/urlshortener/actions/workflows/ci.yml/badge.svg)](https://github.com/HouLiang20/urlshortener/actions/workflows/ci.yml)
+
 Create a short link with FastAPI and follow it with a browser. DynamoDB stores one item per code. Docker Compose runs the complete request path locally without an AWS account.
 
-**Verification status** — Local creation, redirection, missing links and invalid URLs were tested with curl. All three unit tests and the Compose smoke test passed. Terraform formatting and validation passed locally. The GitHub Actions run and a live AWS deployment remain unverified.
+**Verification status** — GitHub Actions CI passed for commit `f5e6a41`. All three unit tests, the Docker Compose smoke test, and Terraform formatting and validation passed both locally and in CI. Local curl checks also covered link creation, redirects, missing links, and invalid URLs. The service has not been deployed to AWS.
 
 [Quick start](#quick-start) · [API](#api) · [AWS architecture](#aws-architecture) · [Manual deployment](#manual-aws-deployment) · [Trade-offs](#design-and-production-trade-offs)
 
@@ -140,3 +142,17 @@ For cleanup, back up any data you need. Review a destroy plan before deleting re
 - URL validation limits schemes but cannot prevent malicious destinations. Restrict creation, add abuse reporting and rate limits, and monitor redirect errors, latency and throttling. Codes are public identifiers, never secrets.
 - Pin dependency versions and container digests after validation. Use encrypted remote state with locking before sharing deployments.
 
+## AI Assistance
+
+I used ChatGPT and Codex during this exercise to assist with:
+
+- Developing and reviewing the application architecture and design decisions.
+- Developing and reviewing Terraform configurations.
+- Troubleshooting GitHub Actions and Terraform provider checksums.
+- Reviewing documentation and identifying production trade-offs.
+
+I reviewed the generated suggestions and verified the implementation
+through local testing and GitHub Actions.
+
+The AWS infrastructure has been validated using Terraform but has
+not been deployed to a live AWS environment.
